@@ -5,7 +5,15 @@
 Rta: Enrutar por host es más limpio, escalable y profesional, evita tener que usar puertos raros o de cierta forma dificil de recordar.
 
 # ¿Qué diferencia hay entre labels en los servicios y usar archivos de configuración?
-Rta:
+Rta: 
+Labels en servicios: Se definen directamente en el docker-compose.yml o al crear el contenedor.Son más prácticos y portables: los contenedores llevan consigo su propia configuración de enrutamiento.
+
+Archivos de configuración (dinámicos o estáticos): Centralizan reglas y configuraciones en archivos externos (.yml, .toml). Son útiles si se quiere mantener separada la lógica del despliegue de la infraestructura.
+
+# ¿Cómo se entera Traefik de que había servicios nuevos?
+Rta: Traefik tiene providers (Docker) y escucha eventos del Docker socket (/var/run/docker.sock).
+
+Cuando un contenedor nuevo se levanta con labels reconocidas, Traefik actualiza automáticamente sus reglas de enrutamiento.
 
 # Paso 1. Verificar requisitos: Ejecutar en la terminal docker --version y docker compose version. 
 Pantallazo: salida de la terminal con las versiones de Docker y Docker Compose.
